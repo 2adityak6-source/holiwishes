@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>होली धमाका 2026 - कलर स्मोक स्पेशल</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            font-family: 'Arial', sans-serif;
+            background-color: #fff;
+            transition: background-color 1.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* Container to hold everything */
+        .main-wrapper {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Smoke effect stays in background */
+        #smoke-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .smoke {
+            position: absolute; border-radius: 50%; filter: blur(50px);
+            opacity: 0; pointer-events: none;
+            animation: smokeMove 8s infinite alternate;
+        }
+
+        @keyframes smokeMove {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(50px, 50px) scale(1.4); opacity: 0.5; }
+        }
+
+        /* Floating Items */
+        .item { position: absolute; font-size: 50px; z-index: 5; filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.2)); user-select: none; }
+        .p1 { top: 5%; left: 5%; transform: rotate(-15deg); }
+        .p2 { bottom: 20%; right: 5%; transform: rotate(165deg); }
+        .g1 { bottom: 20%; left: 5%; }
+        .g2 { top: 5%; right: 5%; }
+
+        /* The Box (Card) - High Z-Index ensures it stays visible */
+        .card {
+            position: relative; 
+            z-index: 100; /* Highest priority */
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px; 
+            border-radius: 25px;
+            text-align: center; 
+            width: 90%; 
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border: 6px solid #ff007f;
+            margin: 20px auto;
+        }
+
+        h1 { font-size: 2.8rem; margin: 10px 0; color: #d81b60; text-shadow: 1px 1px #ffd700; }
+        .wish { font-size: 1rem; color: #333; font-weight: bold; margin-bottom: 20px; line-height: 1.5; }
+
+        input {
+            width: 100%; padding: 12px; border: 2px solid #ff007f;
+            border-radius: 50px; margin-bottom: 15px; text-align: center; font-size: 1rem; outline: none;
+        }
+
+        .btn-create { background: #ff007f; color: white; border: none; padding: 12px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 10px; font-size: 1.1rem; }
+        .btn-whatsapp { background: #25D366; color: white; border: none; padding: 12px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; display: none; align-items: center; justify-content: center; text-decoration: none; font-size: 1.1rem; }
+
+        /* Paint Splash Effect - Below the Card */
+        .paint { position: fixed; border-radius: 50%; pointer-events: none; z-index: 10; animation: splash 0.7s ease-out forwards; }
+        @keyframes splash { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+        
+        .music-note { position: fixed; top: 15px; right: 15px; z-index: 200; cursor: pointer; font-size: 25px; background: white; border-radius: 50%; padding: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+
+        /* Ad Area at the very bottom */
+        .ad-container { width: 100%; text-align: center; padding: 20px 10px; z-index: 50; background: #fff; margin-top: auto; }
+    </style>
+</head>
+<body onclick="handleGlobalClick(event)">
+
+    <div class="music-note" onclick="toggleMusic(event)">🎵</div>
+
+    <audio id="holiSong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="smoke-container"></div>
+
+    <div class="main-wrapper">
+        <div class="item p1">🔫</div>
+        <div class="item g2">🥣</div>
+        
+        <div class="card" id="mainCard">
+            <h2 id="fromDisplay">नमस्ते!</h2>
+            <h1>Happy Holi!</h1>
+            <p class="wish">"पिचकारी की धार, गुलाल की बौछार, मुबारक हो आपको होली का त्योहार!"</p>
+
+            <input type="text" id="userName" placeholder="अपना नाम लिखें" onclick="event.stopPropagation()">
+            <button class="btn-create" onclick="createHoliLink(event)"> लिंक तैयार करे </button>
+            <a id="whatsappBtn" class="btn-whatsapp" href="#" target="_blank"> WhatsApp पर भेजें ➔</a>
+            <div id="linkStatus" style="font-size: 0.8rem; margin-top: 10px; color: #d81b60;"></div>
+        </div>
+
+        <div class="item g1">🥣</div>
+        <div class="item p2">🔫</div>
+    </div>
+
+    <div class="ad-container">
+        <p style="font-size: 12px; color: #aaa;">Advertisement</p>
+        <div id="container-57cdc17f43bb537829358488ffc2e605"></div>
+        <script async="async" data-cfasync="false" src="https://pl28739823.effectivegatecpm.com/57cdc17f43bb537829358488ffc2e605/invoke.js"></script>
+        
+        <script> atOptions = { 'key' : 'dcd26c2ffdb1f62d2b6648d6ccdeeae1', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} }; </script>
+        <script src="https://www.highperformanceformat.com/dcd26c2ffdb1f62d2b6648d6ccdeeae1/invoke.js"></script>
+    </div>
+
+    <script>
+        const bgColors = ['#FFF5F8', '#F0FDFF', '#FFFDF0', '#F3E5F5', '#E8F5E9', '#FFF3E0'];
+        const paintColors = ['#FF007F', '#FFD700', '#00E5FF', '#39FF14', '#FF4500', '#9C27B0'];
+        const song = document.getElementById('holiSong');
+
+        function initSmoke() {
+            const container = document.getElementById('smoke-container');
+            for (let i = 0; i < 6; i++) {
+                const smoke = document.createElement('div');
+                smoke.className = 'smoke';
+                smoke.style.width = Math.random() * 300 + 200 + 'px';
+                smoke.style.height = smoke.style.width;
+                smoke.style.backgroundColor = paintColors[Math.floor(Math.random() * paintColors.length)];
+                smoke.style.left = Math.random() * 100 + '%';
+                smoke.style.top = Math.random() * 100 + '%';
+                smoke.style.animationDelay = i * 1.5 + 's';
+                container.appendChild(smoke);
+            }
+        }
+        initSmoke();
+
+        const params = new URLSearchParams(window.location.search);
+        const naam = params.get('n');
+        if (naam) {
+            document.getElementById('fromDisplay').innerText = decodeURIComponent(naam) + " की ओर से आपको...";
+        }
+
+        function toggleMusic(e) {
+            e.stopPropagation();
+            if (song.paused) song.play();
+            else song.pause();
+        }
+
+        function handleGlobalClick(e) {
+            // Prevent splash if clicking on the card content or buttons
+            if (e.target.closest('.card') || e.target.closest('.ad-container')) return;
+            
+            if (song.paused) song.play();
+            changeEverything(e.clientX, e.clientY);
+        }
+
+        function changeEverything(x, y) {
+            document.body.style.backgroundColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+            for(let i=0; i<5; i++) {
+                const p = document.createElement('div');
+                p.className = 'paint';
+                const size = Math.random() * 80 + 40 + 'px';
+                p.style.width = size; p.style.height = size;
+                p.style.left = (x + (Math.random()-0.5)*150) - parseFloat(size)/2 + 'px';
+                p.style.top = (y + (Math.random()-0.5)*150) - parseFloat(size)/2 + 'px';
+                p.style.backgroundColor = paintColors[Math.floor(Math.random() * paintColors.length)];
+                p.style.borderRadius = `${Math.random()*50+20}%`;
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 700);
+            }
+        }
+
+        function createHoliLink(e) {
+            e.stopPropagation();
+            const name = document.getElementById('userName').value;
+            if(!name) { alert("कृपया नाम लिखें!"); return; }
+            song.play();
+
+            const finalLink = window.location.origin + window.location.pathname + "?n=" + encodeURIComponent(name);
+            const whatsappMsg = `*${name}* ने आपके लिए एक स्पेशल होली सरप्राइज भेजा है! 🎨🎶%0Aदेखने के लिए यहाँ क्लिक करें 👇%0A${finalLink}`;
+            
+            const btn = document.getElementById('whatsappBtn');
+            btn.href = "https://api.whatsapp.com/send?text=" + whatsappMsg;
+            btn.style.display = "flex";
+            
+            document.getElementById('linkStatus').innerText = "लिंक और म्यूजिक तैयार है!";
+            changeEverything(window.innerWidth/2, window.innerHeight/2);
+        }
+
+        setInterval(() => {
+            document.body.style.backgroundColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+        }, 5000);
+    </script>
+</body>
+</html>
